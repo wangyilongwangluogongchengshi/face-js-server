@@ -1,0 +1,14 @@
+[env]
+TEXT_ENCODER = "true"
+TEXT_DECODER = "true"
+
+[define]
+globalThis.TextEncoder = "TextEncoder"
+globalThis.TextDecoder = "TextDecoder"
+
+[build]
+# 忽略sideEffects警告
+ignore_warnings = ["wildcard sideEffects are not supported yet"]
+
+[install]
+registry = "https://registry.npmmirror.com"

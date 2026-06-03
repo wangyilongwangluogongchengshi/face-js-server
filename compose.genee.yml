@@ -1,0 +1,28 @@
+services:
+  server:
+    image: oven/bun:1.2.2-alpine
+    networks:
+      default:
+        aliases:
+          - authx-face.app
+    restart: unless-stopped
+    volumes:
+      - /mnt/genee/data/authx/face/server:/opt/app/server:ro
+      - /mnt/genee/data/authx/face/faces:/opt/app/faces
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - FACES_DIR=/opt/app/faces
+    working_dir: /opt/app
+    command: bun run --cwd /opt/app/server index.js
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  default:
+    name: internal
+    external: true
