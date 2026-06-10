@@ -7,14 +7,14 @@ services:
           - authx-face.app
     restart: unless-stopped
     volumes:
-      - /mnt/genee/data/authx/face/server:/opt/app/server:ro
-      - /mnt/genee/data/authx/face/faces:/opt/app/faces
+      - /var/www/face-js:/opt/app/server
+      - /var/www/face-js/faces:/opt/app/faces
     environment:
       - NODE_ENV=production
       - PORT=3000
       - FACES_DIR=/opt/app/faces
     working_dir: /opt/app
-    command: bun run --cwd /opt/app/server index.js
+    command: bun run --cwd /opt/app/server dev
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
       interval: 30s

@@ -2,6 +2,11 @@ import { useEffect, useState, useRef } from 'react'
 import './App.css'
 import request from './request';
 
+interface FaceData {
+  face: string; 
+  desc: string;
+}
+
 function App() {
   const [mode, setMode] = useState<string>('upload'); // 'upload' | 'compare' | 'localCompare'
   const [userId, setUserId] = useState<string>('');
@@ -22,7 +27,7 @@ function App() {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [successMsg, setSuccessMsg] = useState<string>('');
-  const [galleryFaces, setGalleryFaces] = useState<string[]>([]);
+  const [galleryFaces, setGalleryFaces] = useState<FaceData[]>([]);
   const [bestMatch, setBestMatch] = useState<{ user: string; similarity: number } | null>(null);
   const [localResult, setLocalResult] = useState<{ distance: number; similarity: number; isMatch: boolean } | null>(null);
 
@@ -590,6 +595,7 @@ function App() {
           <div className="gallery-grid">
             {galleryFaces.map((face, index) => (
               <div className="gallery-item" key={index}>
+               
                 <img src={face.face} alt={`face-${index}`} className="gallery-img" />
               </div>
             ))}

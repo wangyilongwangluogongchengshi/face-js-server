@@ -1,4 +1,4 @@
-const baseUrl = 'http://localhost:3000/api';
+const baseUrl = 'http://47.93.137.214/authx-face/api';
 export default async (
     apiPath: string,
     method: string,
